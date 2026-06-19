@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Urlaubsplanung September 2026 — Bernhard & Ilayda">
+  <title>Unser Urlaub 2026 — Bernhard & Ilayda</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F7F2EA;
+      --bg-warm: #EDE4D6;
+      --surface: #FFFDF9;
+      --ink: #1A1614;
+      --ink-soft: #3D3835;
+      --ink-muted: #7A7268;
+      --accent: #B85C38;
+      --accent-hover: #9A4A2C;
+      --accent-soft: #F3E4DA;
+      --sea: #2A6B7C;
+      --sea-soft: #D8EBF0;
+      --green: #3D6B4F;
+      --green-soft: #D9EDE3;
+      --red: #A63D3D;
+      --red-soft: #F5E0DE;
+      --gold: #C4A35A;
+      --border: rgba(26, 22, 20, 0.09);
+      --shadow: 0 4px 24px rgba(26, 22, 20, 0.08);
+      --shadow-lg: 0 16px 48px rgba(26, 22, 20, 0.12);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'DM Sans', system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      font-size: 15px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      min-height: 92vh;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 4rem 1.5rem 3rem;
+      overflow: hidden;
+      background: #0F1419;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(180deg, rgba(15,20,25,0.30) 0%, rgba(15,20,25,0.55) 55%, rgba(15,20,25,0.80) 100%),
+        url('images/hero-bg.jpg') center/cover;
+    }
+    .hero-map {
+      position: absolute; inset: 0; opacity: 0.06;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cpath fill='%23fff' d='M0 0h40v40H0zm40 40h40v40H40z'/%3E%3C/svg%3E");
+    }
+    .hero-inner { position: relative; z-index: 1; max-width: 720px; }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1.5rem; font-weight: 500;
+    }
+    .hero-tag::before, .hero-tag::after {
+      content: ''; width: 32px; height: 1px; background: var(--gold); opacity: 0.5;
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 8vw, 4.8rem);
+      font-weight: 600; line-height: 1.05;
+      color: #FFFDF9; margin-bottom: 1rem;
+    }
+    .hero h1 em { font-style: italic; color: #E8C88A; }
+    .hero-lead {
+      font-size: 1.05rem; color: rgba(255,253,249,0.72);
+      max-width: 520px; margin: 0 auto 2rem; font-weight: 300;
+    }
+    .hero-stats {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;
+      margin-bottom: 2.5rem;
+    }
+    .stat-pill {
+      background: rgba(255,253,249,0.08);
+      border: 1px solid rgba(255,253,249,0.14);
+      backdrop-filter: blur(8px);
+      padding: 8px 18px; border-radius: 999px;
+      font-size: 13px; color: rgba(255,253,249,0.9);
+    }
+    .hero-cta {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--accent); color: #fff;
+      border: none; border-radius: 999px;
+      padding: 14px 28px; font-size: 14px; font-weight: 500;
+      cursor: pointer; transition: transform .2s, background .2s;
+      font-family: var(--font-body);
+    }
+    .hero-cta:hover { background: var(--accent-hover); transform: translateY(-2px); }
+
+    /* ── NAV ── */
+    .nav-wrap {
+      position: sticky; top: 0; z-index: 200;
+      background: rgba(255,253,249,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 0 rgba(255,255,255,0.8);
+    }
+    nav {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 1.25rem; height: 58px; gap: 1rem;
+    }
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.15rem; font-weight: 600;
+      color: var(--ink); white-space: nowrap;
+    }
+    .nav-tabs {
+      display: flex; gap: 2px; overflow-x: auto;
+      scrollbar-width: none; -ms-overflow-style: none;
+    }
+    .nav-tabs::-webkit-scrollbar { display: none; }
+    .nav-tab {
+      padding: 8px 14px; border-radius: 999px;
+      font-size: 13px; font-weight: 500;
+      color: var(--ink-muted); background: transparent;
+      border: none; cursor: pointer; white-space: nowrap;
+      transition: all .18s; font-family: var(--font-body);
+    }
+    .nav-tab:hover { color: var(--ink); background: var(--bg-warm); }
+    .nav-tab.active { color: #fff; background: var(--accent); }
+
+    /* ── LAYOUT ── */
+    main { max-width: 1200px; margin: 0 auto; padding: 0 1.25rem 4rem; }
+    .panel { display: none; padding-top: 2.5rem; animation: fadeUp .35s ease; }
+    .panel.active { display: block; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: none; }
+    }
+    .panel-head { margin-bottom: 2rem; }
+    .panel-head h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 4vw, 2.4rem);
+      font-weight: 600; margin-bottom: 0.35rem;
+    }
+    .panel-head p { color: var(--ink-muted); font-size: 14px; }
+
+    /* ── OVERVIEW GRID ── */
+    .dest-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 20px; margin-bottom: 2.5rem;
+    }
+    .dest-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: transform .22s, box-shadow .22s, border-color .22s;
+      position: relative;
+    }
+    .dest-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+    }
+    .dest-card.selected {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-soft), var(--shadow-lg);
+    }
+    .card-img-wrap { position: relative; height: 210px; overflow: hidden; }
+    .card-img-wrap img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform .4s ease;
+    }
+    .dest-card:hover .card-img-wrap img { transform: scale(1.05); }
+    .card-img-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, transparent 40%, rgba(0,0,0,0.55) 100%);
+    }
+    .card-flag {
+      position: absolute; bottom: 12px; left: 14px;
+      font-size: 13px; color: #fff; font-weight: 500;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.4);
+    }
+    .vote-badges {
+      position: absolute; top: 10px; right: 10px;
+      display: flex; gap: 5px;
+    }
+    .vote-badge {
+      width: 26px; height: 26px; border-radius: 50%;
+      display: grid; place-items: center;
+      font-size: 11px; font-weight: 600; color: #fff;
+      border: 2px solid rgba(255,255,255,0.8);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+    .vb-b { background: var(--sea); }
+    .vb-i { background: var(--accent); }
+    .card-body { padding: 1.25rem 1.35rem 1.4rem; }
+    .card-title {
+      font-family: var(--font-display);
+      font-size: 1.45rem; font-weight: 600; margin-bottom: 4px;
+    }
+    .card-sub { font-size: 13px; color: var(--ink-muted); margin-bottom: 12px; line-height: 1.45; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .chip {
+      font-size: 11px; font-weight: 500; padding: 4px 10px;
+      border-radius: 999px; background: var(--bg-warm); color: var(--ink-soft);
+    }
+    .chip.sea { background: var(--sea-soft); color: var(--sea); }
+    .chip.green { background: var(--green-soft); color: var(--green); }
+    .chip.accent { background: var(--accent-soft); color: var(--accent-hover); }
+    .card-footer {
+      display: flex; align-items: baseline; justify-content: space-between;
+      padding-top: 12px; border-top: 1px solid var(--border);
+    }
+    .price-label { font-size: 11px; color: var(--ink-muted); text-transform: uppercase; letter-spacing: .06em; }
+    .price-val { font-size: 1.55rem; font-weight: 600; color: var(--accent); }
+    .price-note { font-size: 11px; color: var(--ink-muted); }
+
+    /* ── DETAIL PANEL ── */
+    .detail-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .detail-hero {
+      position: relative; height: min(380px, 50vw);
+      min-height: 220px; overflow: hidden;
+    }
+    .detail-hero img {
+      width: 100%; height: 100%; object-fit: cover;
+    }
+    .detail-hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.72) 100%);
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 2rem;
+    }
+    .detail-hero h3 {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      color: #fff; font-weight: 600;
+    }
+    .detail-hero p { color: rgba(255,255,255,0.75); font-size: 14px; margin-top: 4px; }
+
+    /* Gallery */
+    .gallery {
+      display: flex; gap: 8px; padding: 12px;
+      background: var(--bg-warm); overflow-x: auto;
+      scrollbar-width: thin;
+    }
+    .gallery img {
+      height: 88px; width: 132px; object-fit: cover;
+      border-radius: var(--radius-sm); cursor: pointer;
+      border: 2px solid transparent; flex-shrink: 0;
+      transition: border-color .15s, opacity .15s;
+    }
+    .gallery img:hover { opacity: 0.85; }
+    .gallery img.active { border-color: var(--accent); }
+
+    .detail-content { padding: 1.75rem 1.75rem 2rem; }
+    .detail-atmo {
+      font-style: italic; color: var(--ink-muted);
+      font-size: 14px; margin-bottom: 1.75rem;
+      padding-left: 14px; border-left: 3px solid var(--accent);
+    }
+    .detail-cols {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;
+    }
+    @media (max-width: 768px) {
+      .detail-cols, .procon, .compare-grid, .vote-grid, .ideas-grid { grid-template-columns: 1fr; }
+      .nav-logo { display: none; }
+    }
+
+    .block-label {
+      font-size: 11px; font-weight: 600; letter-spacing: .12em;
+      text-transform: uppercase; color: var(--ink-muted);
+      margin-bottom: 12px; display: flex; align-items: center; gap: 8px;
+    }
+    .block-label::after {
+      content: ''; flex: 1; height: 1px; background: var(--border);
+    }
+    .block + .block { margin-top: 1.75rem; padding-top: 1.75rem; border-top: 1px solid var(--border); }
+
+    /* Ratings */
+    .rating { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+    .rating-name { width: 110px; font-size: 13px; color: var(--ink-soft); flex-shrink: 0; }
+    .rating-bar {
+      flex: 1; height: 6px; background: var(--bg-warm);
+      border-radius: 99px; overflow: hidden;
+    }
+    .rating-fill {
+      height: 100%; border-radius: 99px;
+      background: linear-gradient(90deg, var(--accent), var(--gold));
+      transition: width .6s cubic-bezier(.22,1,.36,1);
+    }
+    .rating-num { width: 32px; text-align: right; font-size: 12px; color: var(--ink-muted); }
+
+    /* Flights */
+    .flight {
+      border: 1px solid var(--border); border-radius: var(--radius-sm);
+      padding: 12px 14px; margin-bottom: 8px; cursor: pointer;
+      transition: all .15s; background: var(--surface);
+    }
+    .flight:hover { border-color: var(--accent); background: var(--accent-soft); }
+    .flight.on { border: 2px solid var(--accent); background: var(--accent-soft); }
+    .flight-top { display: flex; justify-content: space-between; gap: 10px; }
+    .flight-route { font-weight: 600; font-size: 14px; }
+    .flight-dates { font-size: 12px; color: var(--ink-muted); margin-top: 2px; }
+    .flight-price { font-size: 17px; font-weight: 600; color: var(--accent); white-space: nowrap; }
+    .flight-price small { font-size: 11px; font-weight: 400; color: var(--ink-muted); }
+    .flight-note { font-size: 11px; color: var(--ink-muted); margin-top: 6px; }
+
+    .cost-summary {
+      background: var(--bg); border-radius: var(--radius-sm);
+      padding: 14px 16px; margin-top: 12px;
+    }
+    .cost-line {
+      display: flex; justify-content: space-between;
+      font-size: 13px; color: var(--ink-soft);
+      padding: 5px 0; border-bottom: 1px dashed var(--border);
+    }
+    .cost-line:last-child {
+      border-bottom: none; font-weight: 600; font-size: 16px;
+      color: var(--ink); padding-top: 10px; margin-top: 4px;
+    }
+
+    /* Pro/Con */
+    .procon { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .pro-box, .con-box { border-radius: var(--radius-sm); padding: 14px; }
+    .pro-box { background: var(--green-soft); }
+    .con-box { background: var(--red-soft); }
+    .pro-box h4 { color: var(--green); font-size: 12px; font-weight: 600; margin-bottom: 8px; }
+    .con-box h4 { color: var(--red); font-size: 12px; font-weight: 600; margin-bottom: 8px; }
+    .pro-box li, .con-box li {
+      font-size: 12.5px; line-height: 1.5; margin: 5px 0;
+      list-style: none; padding-left: 16px; position: relative;
+    }
+    .pro-box li::before { content: '✓'; position: absolute; left: 0; color: var(--green); font-weight: 700; }
+    .con-box li::before { content: '✗'; position: absolute; left: 0; color: var(--red); font-weight: 700; }
+
+    .district {
+      background: var(--bg); border-radius: var(--radius-sm);
+      padding: 12px 14px; margin-bottom: 8px;
+    }
+    .district strong { display: block; font-size: 14px; margin-bottom: 3px; }
+    .district span { font-size: 12.5px; color: var(--ink-muted); }
+
+    .map-frame {
+      width: 100%; height: 240px; border: none;
+      border-radius: var(--radius-sm); margin-top: 8px;
+    }
+
+    /* Comments */
+    .comment-form {
+      display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px;
+    }
+    .comment-form-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .comment-author {
+      padding: 8px 14px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--surface);
+      font-size: 13px; cursor: pointer; font-family: var(--font-body);
+      transition: all .15s;
+    }
+    .comment-author.on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-hover); font-weight: 600; }
+    .comment-input {
+      width: 100%; min-height: 72px; padding: 12px 14px;
+      border: 1px solid var(--border); border-radius: var(--radius-sm);
+      font-family: var(--font-body); font-size: 14px; resize: vertical;
+      background: var(--surface);
+    }
+    .comment-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 20px; border-radius: 999px;
+      font-size: 13px; font-weight: 500; cursor: pointer;
+      border: none; font-family: var(--font-body); transition: all .15s;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-ghost {
+      background: transparent; color: var(--ink-muted);
+      border: 1px solid var(--border); padding: 6px 12px; font-size: 12px;
+    }
+    .btn-ghost:hover { color: var(--red); border-color: var(--red-soft); background: var(--red-soft); }
+    .comment-list { display: flex; flex-direction: column; gap: 10px; }
+    .comment-item {
+      background: var(--bg); border-radius: var(--radius-sm);
+      padding: 12px 14px; border-left: 3px solid var(--accent);
+    }
+    .comment-item.author-i { border-left-color: var(--sea); }
+    .comment-meta {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 6px; font-size: 12px;
+    }
+    .comment-meta strong { color: var(--ink); }
+    .comment-meta time { color: var(--ink-muted); }
+    .comment-text { font-size: 14px; color: var(--ink-soft); white-space: pre-wrap; }
+    .comment-empty { text-align: center; padding: 1.5rem; color: var(--ink-muted); font-size: 13px; }
+
+    /* Pills */
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 1.5rem; }
+    .pill {
+      padding: 7px 16px; border-radius: 999px;
+      font-size: 13px; cursor: pointer;
+      border: 1px solid var(--border); background: var(--surface);
+      color: var(--ink-soft); transition: all .15s; font-family: var(--font-body);
+    }
+    .pill:hover { border-color: var(--accent); color: var(--accent); }
+    .pill.on { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 500; }
+
+    /* Compare */
+    .compare-selects {
+      display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px;
+      align-items: center; margin-bottom: 1.5rem;
+    }
+    .compare-selects select {
+      width: 100%; padding: 11px 14px;
+      border: 1px solid var(--border); border-radius: var(--radius-sm);
+      background: var(--surface); font-family: var(--font-body);
+      font-size: 14px; cursor: pointer;
+    }
+    .vs-badge {
+      background: var(--ink); color: #fff;
+      padding: 6px 14px; border-radius: 999px;
+      font-size: 12px; font-weight: 600;
+    }
+    .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .compare-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); overflow: hidden;
+    }
+    .compare-head {
+      padding: 1rem 1.25rem; background: var(--bg-warm);
+      border-bottom: 1px solid var(--border);
+    }
+    .compare-head h3 {
+      font-family: var(--font-display); font-size: 1.2rem; font-weight: 600;
+    }
+    .compare-body { padding: 1rem 1.25rem; }
+    .cmp-row {
+      display: flex; justify-content: space-between;
+      padding: 8px 0; font-size: 13px;
+      border-bottom: 1px solid var(--border);
+    }
+    .cmp-row:last-child { border-bottom: none; font-weight: 600; font-size: 15px; }
+    .better { color: var(--green); font-weight: 600; }
+    .worse { color: var(--red); font-weight: 600; }
+    .cmp-bar-wrap { padding: 8px 0; border-bottom: 1px solid var(--border); }
+    .cmp-bar-label { font-size: 12px; color: var(--ink-muted); margin-bottom: 4px; }
+    .cmp-bar { height: 5px; background: var(--bg-warm); border-radius: 99px; overflow: hidden; }
+    .cmp-bar > div { height: 100%; background: var(--accent); border-radius: 99px; }
+
+    /* Voting */
+    .vote-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem; }
+    .voter-box {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); overflow: hidden;
+    }
+    .voter-head {
+      display: flex; align-items: center; gap: 12px;
+      padding: 1rem 1.25rem; border-bottom: 1px solid var(--border);
+    }
+    .avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      display: grid; place-items: center;
+      font-weight: 600; color: #fff; font-size: 15px;
+    }
+    .av-b { background: var(--sea); }
+    .av-i { background: var(--accent); }
+    .voter-body { padding: 1rem 1.25rem; }
+    .vote-opt {
+      display: flex; align-items: center; justify-content: space-between;
+      width: 100%; padding: 10px 14px; margin-bottom: 8px;
+      border: 1px solid var(--border); border-radius: var(--radius-sm);
+      background: var(--surface); cursor: pointer;
+      font-size: 13px; font-family: var(--font-body);
+      transition: all .15s; text-align: left;
+    }
+    .vote-opt:hover { border-color: var(--accent); background: var(--accent-soft); }
+    .vote-opt.on-b { border-color: var(--sea); background: var(--sea-soft); color: var(--sea); font-weight: 600; }
+    .vote-opt.on-i { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-hover); font-weight: 600; }
+    .vote-tag { font-size: 11px; color: var(--ink-muted); background: var(--bg); padding: 2px 8px; border-radius: 999px; }
+
+    .results-box {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.5rem 1.75rem;
+    }
+    .results-box h3 {
+      font-family: var(--font-display); font-size: 1.3rem; margin-bottom: 1.25rem;
+    }
+    .match-row {
+      background: var(--green-soft); border-radius: var(--radius-sm);
+      padding: 12px 16px; margin-bottom: 1.25rem;
+    }
+    .match-row p { font-size: 13px; font-weight: 600; color: var(--green); margin-bottom: 8px; }
+    .match-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .match-tag {
+      background: #fff; color: var(--green);
+      padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
+    }
+    .result-line { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+    .result-name { width: 120px; font-size: 13px; flex-shrink: 0; }
+    .result-bars { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+    .result-bar {
+      height: 18px; border-radius: 4px; padding-left: 8px;
+      font-size: 10px; font-weight: 600; color: #fff;
+      display: flex; align-items: center; width: 130px;
+    }
+    .rb-b { background: var(--sea); }
+    .rb-i { background: var(--accent); }
+
+    /* Ideas */
+    .ideas-box {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.75rem;
+      box-shadow: var(--shadow);
+    }
+    .ideas-box h3 {
+      font-family: var(--font-display); font-size: 1.4rem; margin-bottom: 0.5rem;
+    }
+    .ideas-box > p { color: var(--ink-muted); font-size: 14px; margin-bottom: 1.5rem; }
+
+    .placeholder {
+      text-align: center; padding: 3rem 1.5rem;
+      color: var(--ink-muted); font-size: 14px;
+    }
+    .placeholder-icon { font-size: 2.5rem; display: block; margin-bottom: 0.75rem; }
+
+    footer {
+      text-align: center; padding: 2.5rem 1rem;
+      font-size: 13px; color: var(--ink-muted);
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+    }
+    footer em { font-style: normal; color: var(--accent); font-weight: 500; }
+    .credits {
+      max-width: 760px; margin: 1.5rem auto 0;
+      text-align: left; border-top: 1px solid var(--border); padding-top: 1.25rem;
+    }
+    .credits summary {
+      cursor: pointer; list-style: none; text-align: center;
+      font-size: 12px; letter-spacing: .04em; color: var(--ink-muted);
+      font-weight: 500; transition: color .15s;
+    }
+    .credits summary:hover { color: var(--accent); }
+    .credits summary::-webkit-details-marker { display: none; }
+    .credits summary::before { content: '📷 '; }
+    .credits[open] summary::after { content: ' ▴'; }
+    .credits:not([open]) summary::after { content: ' ▾'; }
+    .credits-intro { font-size: 12px; color: var(--ink-muted); margin: 1rem 0 0.75rem; line-height: 1.55; }
+    .credits ul { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+    .credits li { font-size: 12px; color: var(--ink-muted); line-height: 1.5; }
+    .credits li strong { color: var(--ink-soft); }
+    .credits a { color: var(--sea); text-decoration: none; }
+    .credits a:hover { text-decoration: underline; }
+    .credits .lic { color: var(--ink-muted); opacity: 0.8; }
+  </style>
+</head>
+<body>
+
+<section class="hero" id="top">
+  <div class="hero-bg"></div>
+  <div class="hero-map"></div>
+  <div class="hero-inner">
+    <p class="hero-tag">Bernhard & Ilayda · September 2026</p>
+    <h1>Wohin geht<br>unsere <em>Reise</em>?</h1>
+    <p class="hero-lead">Sechs Ziele, eine Entscheidung — vergleicht Kosten, votet eure Favoriten und sammelt Ideen für den perfekten Urlaub.</p>
+    <div class="hero-stats">
+      <span class="stat-pill">✈ Ab Klagenfurt</span>
+      <span class="stat-pill">📅 13. – 19. September</span>
+      <span class="stat-pill">🌙 6–7 Nächte</span>
+      <span class="stat-pill">👫 2 Personen</span>
+    </div>
+    <button class="hero-cta" type="button" onclick="goToPanel('uebersicht')">
+      Ziele entdecken ↓
+    </button>
+  </div>
+</section>
+
+<div class="nav-wrap">
+  <nav id="main-nav">
+    <div class="nav-logo">✈ Unser Urlaub</div>
+    <div class="nav-tabs">
+      <button class="nav-tab active" data-tab="uebersicht">Übersicht</button>
+      <button class="nav-tab" data-tab="details">Details</button>
+      <button class="nav-tab" data-tab="vergleich">Vergleich</button>
+      <button class="nav-tab" data-tab="voting">Voting</button>
+      <button class="nav-tab" data-tab="ideen">Ideen</button>
+    </div>
+  </nav>
+</div>
+
+<main>
+  <section class="panel active" id="panel-uebersicht">
+    <div class="panel-head">
+      <h2>Unsere Ziele</h2>
+      <p>Klicke auf eine Karte — Details, Fotos und Kosten erscheinen direkt darunter.</p>
+    </div>
+    <div class="dest-grid" id="overview-grid"></div>
+    <div id="overview-detail"></div>
+  </section>
+
+  <section class="panel" id="panel-details">
+    <div class="panel-head">
+      <h2>Alle Details</h2>
+      <p>Flüge, Kostenkalkulation, Viertel, Karte und eure Notizen pro Ziel.</p>
+    </div>
+    <div class="pills" id="detail-pills"></div>
+    <div id="detail-main"></div>
+  </section>
+
+  <section class="panel" id="panel-vergleich">
+    <div class="panel-head">
+      <h2>Direktvergleich</h2>
+      <p>Zwei Ziele nebeneinander — grün = besser, rot = teurer oder schwächer.</p>
+    </div>
+    <div class="compare-selects">
+      <select id="cmp-a"></select>
+      <div class="vs-badge">VS</div>
+      <select id="cmp-b"></select>
+    </div>
+    <div id="compare-out"></div>
+  </section>
+
+  <section class="panel" id="panel-voting">
+    <div class="panel-head">
+      <h2>Euer Voting</h2>
+      <p>Wählt eure Favoriten — mehrere sind erlaubt. Das Ergebnis wird gespeichert.</p>
+    </div>
+    <div class="vote-grid">
+      <div class="voter-box">
+        <div class="voter-head">
+          <div class="avatar av-b">B</div>
+          <div><strong>Bernhard</strong><br><span style="font-size:12px;color:var(--ink-muted)">Deine Favoriten</span></div>
+        </div>
+        <div class="voter-body" id="votes-b"></div>
+      </div>
+      <div class="voter-box">
+        <div class="voter-head">
+          <div class="avatar av-i">I</div>
+          <div><strong>Ilayda</strong><br><span style="font-size:12px;color:var(--ink-muted)">Deine Favoriten</span></div>
+        </div>
+        <div class="voter-body" id="votes-i"></div>
+      </div>
+    </div>
+    <div class="results-box">
+      <h3>Ergebnis</h3>
+      <div id="vote-results"></div>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-ideen">
+    <div class="panel-head">
+      <h2>Gemeinsame Ideen</h2>
+      <p>Alles was euch einfällt — Aktivitäten, Wünsche, offene Fragen. Bleibt gespeichert.</p>
+    </div>
+    <div class="ideas-box">
+      <h3>💡 Ideen & Notizen</h3>
+      <p>Hier könnt ihr frei brainstormen — unabhängig von einzelnen Zielen.</p>
+      <div class="comment-form" id="ideas-form"></div>
+      <div class="comment-list" id="ideas-list"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Mit ❤️ für <em>Bernhard & Ilayda</em> · September 2026
+  <details class="credits">
+    <summary>Bildnachweise &amp; Lizenzen</summary>
+    <p class="credits-intro">Alle Fotos stammen aus <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a> und stehen unter freien Creative-Commons-Lizenzen. Klicke auf einen Namen für Originaldatei &amp; Lizenzdetails.</p>
+    <ul>
+      <li><strong>Valencia:</strong> <a href="https://commons.wikimedia.org/wiki/File:Ciudad_de_las_Artes_y_las_Ciencias,_Valencia.jpg" target="_blank" rel="noopener">Maribelle71</a> <span class="lic">(CC BY 2.0)</span> · <a href="https://commons.wikimedia.org/wiki/File:Fuente_del_Rio_Turia_-_Plaza_de_la_Virgen_-_Basilica.jpg" target="_blank" rel="noopener">LiteraryTech</a> <span class="lic">(CC BY-SA 4.0)</span> · <a href="https://commons.wikimedia.org/wiki/File:La_Malvarrosa_-_Juanedc.jpg" target="_blank" rel="noopener">Juanedc</a> <span class="lic">(CC BY 2.0)</span> · <a href="https://commons.wikimedia.org/wiki/File:Mercado_Central,_Valencia,_Espa%C3%B1a,_2014-06-30,_DD_115.JPG" target="_blank" rel="noopener">Diego Delso</a> <span class="lic">(CC BY-SA 3.0)</span></li>
+      <li><strong>Kreta – Chania:</strong> <a href="https://commons.wikimedia.org/wiki/File:Chania_-_Venetian_harbor_2.jpg" target="_blank" rel="noopener">Lapplaender</a> <span class="lic">(CC BY-SA 3.0 de)</span> · <a href="https://commons.wikimedia.org/wiki/File:Kreta_(GR),_Chania,_Alter_Hafen,_Leuchtturm_--_2023_--_8527.jpg" target="_blank" rel="noopener">Dietmar Rabich</a> <span class="lic">(CC BY-SA 4.0)</span> · <a href="https://commons.wikimedia.org/wiki/File:Harbor_and_Venetian_shipyards_in_Chania._Crete,_Greece.jpg" target="_blank" rel="noopener">Ввласенко</a> <span class="lic">(CC BY-SA 3.0)</span> · <a href="https://commons.wikimedia.org/wiki/File:Aerial_view_of_Balos_Beach_and_Lagoon_on_Crete,_Greece.jpg" target="_blank" rel="noopener">dronepicr</a> <span class="lic">(CC BY 2.0)</span></li>
+      <li><strong>Rhodos:</strong> <a href="https://commons.wikimedia.org/wiki/File:Rhodes,_Grand_Master_Palace_02.JPG" target="_blank" rel="noopener">Go-2-nice-places</a> <span class="lic">(CC BY-SA 3.0)</span> · <a href="https://commons.wikimedia.org/wiki/File:Street_of_the_Knights_of_Rhodes,_Rhodes_Old_Town,_Greece_(51697781307).jpg" target="_blank" rel="noopener">dronepicr</a> <span class="lic">(CC BY 2.0)</span> · <a href="https://commons.wikimedia.org/wiki/File:Windmills_Rhodes_harbour.jpg" target="_blank" rel="noopener">Jebulon</a> <span class="lic">(CC0)</span> · <a href="https://commons.wikimedia.org/wiki/File:Lindos_%CE%9B%CE%AF%CE%BD%CE%B4%CE%BF%CF%82_Rhodes_%CE%A1%CF%8C%CE%B4%CE%BF%CF%82_2024-12-28_11_oranges_acropolis.jpg" target="_blank" rel="noopener">Tsui</a> <span class="lic">(CC BY-SA 4.0)</span></li>
+      <li><strong>Tunis:</strong> <a href="https://commons.wikimedia.org/wiki/File:Bahr_Sidi_Bou_Said.jpg" target="_blank" rel="noopener">Majn0122</a> <span class="lic">(CC BY-SA 4.0)</span> · <a href="https://commons.wikimedia.org/wiki/File:Sidi_bou_sa%C3%AFd_,Tunisia.jpg" target="_blank" rel="noopener">Aminebz</a> <span class="lic">(CC BY-SA 3.0)</span> · <a href="https://commons.wikimedia.org/wiki/File:Souq_in_the_Medina_of_Tunis_02.jpg" target="_blank" rel="noopener">Kritzolina</a> <span class="lic">(CC BY-SA 4.0)</span> · <a href="https://commons.wikimedia.org/wiki/File:Doors_of_Sidi_Bou_Said_001.JPG" target="_blank" rel="noopener">User:SvenZ</a> <span class="lic">(CC BY-SA 2.5)</span></li>
+      <li><strong>Marrakesch:</strong> <a href="https://commons.wikimedia.org/wiki/File:Kutubiyya_Mosque,_Marrakesh,_Morocco,_20250125_0859_7061.jpg" target="_blank" rel="noopener">Jakub Hałun</a> <span class="lic">(CC BY 4.0)</span> · <a href="https://commons.wikimedia.org/wiki/File:Jemaa_el-Fnaa_at_night.jpg" target="_blank" rel="noopener">procsilas</a> <span class="lic">(CC BY 2.0)</span> · <a href="https://commons.wikimedia.org/wiki/File:Le_jardin_des_majorelle_16.JPG" target="_blank" rel="noopener">Viault</a> <span class="lic">(CC BY-SA 4.0)</span> · <a href="https://commons.wikimedia.org/wiki/File:Oriental_hanging_lanterns._Souk_Haddadine,_Marrakech_Medina,_Morocco.jpg" target="_blank" rel="noopener">Petar Milošević</a> <span class="lic">(CC BY-SA 4.0)</span></li>
+      <li><strong>Jesolo:</strong> <a href="https://commons.wikimedia.org/wiki/File:Jesolo_Beach_View.jpg" target="_blank" rel="noopener">Julian Wurzer</a> <span class="lic">(CC BY-SA 4.0)</span> · <a href="https://commons.wikimedia.org/wiki/File:Jesolo01.jpg" target="_blank" rel="noopener">Annia316</a> <span class="lic">(CC BY 2.0)</span> · <a href="https://commons.wikimedia.org/wiki/File:2017_Jesolo_-_17.jpg" target="_blank" rel="noopener">SIG SG 510</a> <span class="lic">(CC0)</span> · <a href="https://commons.wikimedia.org/wiki/File:Adriatic_sunrise.JPG" target="_blank" rel="noopener">Asthorone</a> <span class="lic">(CC BY-SA 3.0)</span></li>
+      <li><strong>Hintergrund (Amalfiküste):</strong> <a href="https://commons.wikimedia.org/wiki/File:Amalfi_Italy_4.JPG" target="_blank" rel="noopener">Sudodana2048</a> <span class="lic">(CC BY-SA 3.0)</span></li>
+    </ul>
+  </details>
+</footer>
+
+<script>
+const STORAGE = {
+  votes: 'urlaub2026-votes',
+  comments: 'urlaub2026-comments',
+  ideas: 'urlaub2026-ideas'
+};
+
+const RATING_LABELS = {
+  meer: 'Meer & Strand',
+  stadt: 'Stadtleben',
+  romantik: 'Romantik',
+  budget: 'Budget'
+};
+
+const DESTS = [
+  {
+    id: 'valencia',
+    flag: '🇪🇸',
+    name: 'Valencia',
+    country: 'Spanien',
+    tagline: 'Strand, Altstadt & Paella — Europas unterschätzter Geheimtipp',
+    atmo: 'modern · strandnah · lebendig · entspannt',
+    hero: 'images/valencia-1.jpg',
+    gallery: [
+      'images/valencia-1.jpg',
+      'images/valencia-2.jpg',
+      'images/valencia-3.jpg',
+      'images/valencia-4.jpg'
+    ],
+    ratings: { meer: 5, stadt: 4, romantik: 4, budget: 5 },
+    chips: [
+      { t: 'Direkt am Meer', c: 'sea' },
+      { t: 'Altstadt', c: 'accent' },
+      { t: 'Sehr günstig', c: 'green' }
+    ],
+    flights: [
+      { hub: 'Wien', dates: '11.09. – 18.09.', pP: 210.54, travel: 45, note: 'ÖBB/AIRail Klagenfurt → Wien, ca. 3,5 h, ~45 € pP' },
+      { hub: 'Triest', dates: '11.09. – 18.09.', pP: 180.94, travel: 30, note: 'Auto Klagenfurt → Triest, ca. 2 h 15, ~30 € pP (Sprit & Parken)' },
+      { hub: 'Venedig', dates: '12.09. – 19.09.', pP: 130.43, travel: 35, note: 'Bus Klagenfurt → Venedig, ca. 3 h 15, ~35 € pP' }
+    ],
+    hotel: { total: 700, note: 'ca. 6 Nächte · ~350 € pP' },
+    pros: ['Günstigster Flug ab Venedig (130 €)', 'Wunderschöne Altstadt Ciutat Vella', 'Strand direkt in der Stadt', 'Kein Auto nötig', 'Tolles Nachtleben & Gastronomie'],
+    cons: ['Im September noch sehr warm (~30 °C)', 'Eher mediterran-europäisch', 'Weniger exotisches Flair'],
+    districts: [
+      { n: 'Ciutat Vella', d: 'Historisches Zentrum — Kathedrale, Märkte, Tapas-Bars, perfekt zu Fuß.' },
+      { n: 'El Cabanyal / La Malvarrosa', d: 'Direkt am Strand — Meeresfrüchte am Wasser, romantische Abende.' },
+      { n: 'Ruzafa', d: 'Hipper Stadtteil — Cafés, Bars, Galerien, lebendige Atmosphäre.' }
+    ],
+    map: 'Valencia+Ciutat+Vella+Spain'
+  },
+  {
+    id: 'chania',
+    flag: '🇬🇷',
+    name: 'Kreta – Chania',
+    country: 'Griechenland',
+    tagline: 'Venezianischer Hafen, Kristallmeer & romantische Gassen',
+    atmo: 'romantisch · historisch · maritim · idyllisch',
+    hero: 'images/chania-1.jpg',
+    gallery: [
+      'images/chania-1.jpg',
+      'images/chania-2.jpg',
+      'images/chania-3.jpg',
+      'images/chania-4.jpg'
+    ],
+    ratings: { meer: 5, stadt: 4, romantik: 5, budget: 4 },
+    chips: [
+      { t: 'Romantischstes Ziel', c: 'accent' },
+      { t: 'Kristallmeer', c: 'sea' },
+      { t: 'UNESCO-Altstadt', c: '' }
+    ],
+    flights: [
+      { hub: 'Wien', dates: '10.09. – 17.09.', pP: 246.53, travel: 45, note: 'ÖBB/AIRail Klagenfurt → Wien, ca. 3,5 h, ~45 € pP' },
+      { hub: 'Venedig', dates: '11.09. – 18.09.', pP: 280.98, travel: 35, note: 'Bus Klagenfurt → Venedig, ca. 3 h 15, ~35 € pP' },
+      { hub: 'Venedig', dates: '14.09. – 21.09.', pP: 255.36, travel: 35, note: 'Bus Klagenfurt → Venedig, ca. 3 h 15, ~35 € pP' }
+    ],
+    hotel: { total: 600, note: 'ca. 7 Nächte · ~300 € pP' },
+    pros: ['Romantischstes Ziel der Liste', 'Traumhafter venezianischer Hafen', 'Kristallklares Meer', 'Altstadt zu Fuß erkundbar', 'September: warm, aber ruhiger'],
+    cons: ['Ab Venedig etwas teurer', 'Längerer Flug als nach Valencia', 'Auto auf Kreta oft sinnvoll für Ausflüge'],
+    districts: [
+      { n: 'Old Town / Venetian Harbour', d: 'Das Herzstück — Restaurants am Hafen, Kopfsteinpflaster, venezianische Mauern.' },
+      { n: 'Koum Kapi', d: 'Ruhiger — entspannte Abende am Meer mit weniger Touristen.' },
+      { n: 'Nea Chora', d: 'Mehr Strandnähe, 10 Min. von der Altstadt.' }
+    ],
+    map: 'Chania+Old+Town+Crete'
+  },
+  {
+    id: 'rhodos',
+    flag: '🇬🇷',
+    name: 'Rhodos',
+    country: 'Griechenland',
+    tagline: 'Mittelalterliche Altstadt & türkisblaues Meer',
+    atmo: 'historisch · mediterran · abenteuerlich · sonnig',
+    hero: 'images/rhodos-1.jpg',
+    gallery: [
+      'images/rhodos-1.jpg',
+      'images/rhodos-2.jpg',
+      'images/rhodos-3.jpg',
+      'images/rhodos-4.jpg'
+    ],
+    ratings: { meer: 5, stadt: 4, romantik: 4, budget: 4 },
+    chips: [
+      { t: 'Günstigster Flug', c: 'green' },
+      { t: 'UNESCO-Altstadt', c: 'accent' },
+      { t: 'Meer & Geschichte', c: 'sea' }
+    ],
+    flights: [
+      { hub: 'Wien', dates: '10.09. – 17.09.', pP: 161.38, travel: 45, note: 'ÖBB/AIRail Klagenfurt → Wien, ca. 3,5 h, ~45 € pP' },
+      { hub: 'Wien', dates: '11.09. – 18.09.', pP: 194.95, travel: 45, note: 'ÖBB/AIRail Klagenfurt → Wien, ca. 3,5 h, ~45 € pP' },
+      { hub: 'Wien', dates: '12.09. – 17.09.', pP: 243.37, travel: 45, note: 'ÖBB/AIRail Klagenfurt → Wien, ca. 3,5 h, ~45 € pP' }
+    ],
+    hotel: { total: 600, note: 'ca. 7 Nächte · ~300 € pP' },
+    pros: ['Günstigster Flug ab Wien (161 €)', 'Beeindruckende UNESCO-Altstadt', 'Osmanische Architektur spürbar', 'Meer direkt vor der Altstadt', 'Gut ohne Auto erkundbar'],
+    cons: ['Altstadt kann überlaufen sein', 'September noch sehr warm', 'Weniger romantisch als Chania'],
+    districts: [
+      { n: 'Rhodes Old Town', d: 'Innerhalb der Festungsmauern — osmanische Moscheen, Ritterstraße, verwinkelte Gassen.' },
+      { n: 'New Town / Elli Beach', d: 'Promenade am Strand — Nachtleben, Stadtstrand, gute Restaurants.' }
+    ],
+    map: 'Rhodes+Old+Town+Greece'
+  },
+  {
+    id: 'tunis',
+    flag: '🇹🇳',
+    name: 'Tunis',
+    country: 'Tunesien',
+    tagline: 'Arabische Medina trifft Mittelmeerküste',
+    atmo: 'authentisch · kulturreich · mediterran · entspannt',
+    hero: 'images/tunis-1.jpg',
+    gallery: [
+      'images/tunis-1.jpg',
+      'images/tunis-2.jpg',
+      'images/tunis-3.jpg',
+      'images/tunis-4.jpg'
+    ],
+    ratings: { meer: 4, stadt: 4, romantik: 4, budget: 5 },
+    chips: [
+      { t: 'UNESCO-Medina', c: 'accent' },
+      { t: 'Günstigstes Hotel', c: 'green' },
+      { t: 'Meer in der Nähe', c: 'sea' }
+    ],
+    flights: [
+      { hub: 'Venedig', dates: '12.09. – 19.09.', pP: 298.31, travel: 35, note: 'Bus Klagenfurt → Venedig, ca. 3 h 15, ~35 € pP · Flug via Tunisair' }
+    ],
+    hotel: { total: 400, note: 'ca. 7 Nächte · ~200 € pP' },
+    pros: ['Echte orientalische Medina (UNESCO)', 'Günstigstes Hotel der Liste', 'Sidi Bou Said — malerisches Küstendorf', 'Meer & Strand erreichbar', 'Sehr authentisch'],
+    cons: ['Nur eine Flugverbindung', 'Etwas aufwändigere Planung', 'Andere Kultur — etwas Vorbereitung nötig'],
+    districts: [
+      { n: 'Sidi Bou Said / La Marsa', d: 'Weiß-blaue Häuser am Meer — ideale Basis für die Reise.' },
+      { n: 'Medina von Tunis', d: 'Souks, Moscheen, Gassenlabyrinth — authentischstes Erlebnis.' }
+    ],
+    map: 'Sidi+Bou+Said+Tunisia'
+  },
+  {
+    id: 'marrakech',
+    flag: '🇲🇦',
+    name: 'Marrakesch',
+    country: 'Marokko',
+    tagline: '1001 Nacht — Souks, Riads & intensives Abenteuer',
+    atmo: 'orientalisch · abenteuerlich · intensiv · unvergesslich',
+    hero: 'images/marrakech-1.jpg',
+    gallery: [
+      'images/marrakech-1.jpg',
+      'images/marrakech-2.jpg',
+      'images/marrakech-3.jpg',
+      'images/marrakech-4.jpg'
+    ],
+    ratings: { meer: 0, stadt: 5, romantik: 4, budget: 4 },
+    chips: [
+      { t: 'Stärkstes Orient-Erlebnis', c: 'accent' },
+      { t: 'Günstige Riads', c: 'green' },
+      { t: 'Kein Meer', c: '' }
+    ],
+    flights: [
+      { hub: 'Venedig', dates: '10.09. – 17.09.', pP: 233.47, travel: 35, note: 'Bus Klagenfurt → Venedig, ca. 3 h 15, ~35 € pP' }
+    ],
+    hotel: { total: 400, note: 'ca. 7 Nächte · Riad in der Medina · ~200 € pP' },
+    pros: ['Stärkstes orientalisches Erlebnis', 'Wunderschöne, günstige Riads', 'Djemaa el-Fna — einzigartig', 'Unvergessliche Souks & Medina', 'Mutige, besondere Wahl'],
+    cons: ['Kein Meer in der Stadt (Essaouira ~3 h)', 'September sehr heiß (~35 °C)', 'Sehr intensiv — kein reiner Entspannungsurlaub'],
+    districts: [
+      { n: 'Medina', d: 'Djemaa el-Fna, Souks, Koutoubia — ein Riad hier ist unvergesslich.' },
+      { n: 'Gueliz', d: 'Moderner & ruhiger — gute Restaurants, etwas komfortabler.' },
+      { n: 'Hivernage', d: 'Hotels & Nightlife — komfortabel, weniger authentisch.' }
+    ],
+    map: 'Djemaa+el-Fna+Marrakech'
+  },
+  {
+    id: 'jesolo',
+    flag: '🇮🇹',
+    name: 'Jesolo',
+    country: 'Italien',
+    tagline: 'Stressfrei ans Meer — mit dem Auto in 2,5 Stunden',
+    atmo: 'entspannt · strandnah · unkompliziert · nah',
+    hero: 'images/jesolo-1.jpg',
+    gallery: [
+      'images/jesolo-1.jpg',
+      'images/jesolo-2.jpg',
+      'images/jesolo-3.jpg',
+      'images/jesolo-4.jpg'
+    ],
+    ratings: { meer: 5, stadt: 2, romantik: 3, budget: 5 },
+    chips: [
+      { t: 'Direkt am Strand', c: 'sea' },
+      { t: 'Kein Flug nötig', c: 'green' },
+      { t: 'Frühstück inkl.', c: '' }
+    ],
+    drive: { cost: 100, note: 'Auto ab Klagenfurt, ca. 2,5 h · ~100 € gesamt (Sprit)' },
+    hotel: { total: 465, note: '232,50 € pP · Frühstück, Parkplatz & Liegen inkl.' },
+    pros: ['Direkt am Strand mit Liegenservice', 'Frühstück täglich inklusive', 'Kein Flug — entspannte Anreise', 'Parkplatz inklusive', 'Venedig ~45 Min. entfernt'],
+    cons: ['Kein spannendes Altstadterlebnis', 'Klassischer Badeort', 'Adria weniger spektakulär als Griechenland'],
+    districts: [
+      { n: 'Jesolo Lido', d: 'Langer Sandstrand, Restaurants & Bars direkt am Meer.' },
+      { n: 'Venedig (Tagesausflug)', d: 'Nur ~45 Min. — perfekter Ausflug von Jesolo aus.' }
+    ],
+    map: 'Jesolo+Lido+Italy+Beach'
+  }
+];
+
+let selectedOverview = DESTS[0].id;
+let selectedDetail = DESTS[0].id;
+let flightIdx = Object.fromEntries(DESTS.map(d => [d.id, 0]));
+let votes = { b: new Set(), i: new Set() };
+let comments = Object.fromEntries(DESTS.map(d => [d.id, []]));
+let ideas = [];
+let commentAuthor = 'Bernhard';
+
+function loadState() {
+  try {
+    const v = JSON.parse(localStorage.getItem(STORAGE.votes) || '{}');
+    if (v.b) votes.b = new Set(v.b);
+    if (v.i) votes.i = new Set(v.i);
+    comments = JSON.parse(localStorage.getItem(STORAGE.comments) || 'null') || comments;
+    ideas = JSON.parse(localStorage.getItem(STORAGE.ideas) || '[]');
+  } catch (_) {}
+}
+
+function saveVotes() {
+  localStorage.setItem(STORAGE.votes, JSON.stringify({ b: [...votes.b], i: [...votes.i] }));
+}
+
+function saveComments() {
+  localStorage.setItem(STORAGE.comments, JSON.stringify(comments));
+}
+
+function saveIdeas() {
+  localStorage.setItem(STORAGE.ideas, JSON.stringify(ideas));
+}
+
+function getTotal(d, idx) {
+  if (d.drive) return d.drive.cost + d.hotel.total;
+  const i = idx ?? flightIdx[d.id];
+  const f = d.flights[i];
+  return Math.round(f.pP * 2 + f.travel * 2 + d.hotel.total);
+}
+
+function getMinTotal(d) {
+  if (d.drive) return getTotal(d);
+  return Math.min(...d.flights.map((_, i) => getTotal(d, i)));
+}
+
+function fmtDate(iso) {
+  return new Date(iso).toLocaleDateString('de-AT', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+}
+
+function renderCommentForm(destId) {
+  return `
+    <div class="comment-form" data-dest="${destId}">
+      <div class="comment-form-row">
+        <button type="button" class="comment-author ${commentAuthor === 'Bernhard' ? 'on' : ''}" onclick="setAuthor('Bernhard')">Bernhard</button>
+        <button type="button" class="comment-author ${commentAuthor === 'Ilayda' ? 'on' : ''}" onclick="setAuthor('Ilayda')">Ilayda</button>
+      </div>
+      <textarea class="comment-input" id="comment-input-${destId}" placeholder="Notiz oder Idee zu ${DESTS.find(x => x.id === destId).name}…"></textarea>
+      <button type="button" class="btn btn-primary" onclick="addComment('${destId}')">Kommentar speichern</button>
+    </div>`;
+}
+
+function renderCommentList(destId) {
+  const list = comments[destId] || [];
+  if (!list.length) return '<div class="comment-empty">Noch keine Kommentare — schreibt die erste Notiz!</div>';
+  return list.slice().reverse().map(c => `
+    <div class="comment-item ${c.author === 'Ilayda' ? 'author-i' : ''}">
+      <div class="comment-meta">
+        <strong>${c.author}</strong>
+        <time>${fmtDate(c.date)}</time>
+      </div>
+      <div class="comment-text">${escapeHtml(c.text)}</div>
+      <button type="button" class="btn btn-ghost" style="margin-top:8px" onclick="deleteComment('${destId}','${c.id}')">Löschen</button>
+    </div>`).join('');
+}
+
+function escapeHtml(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function setAuthor(name) {
+  commentAuthor = name;
+  document.querySelectorAll('.comment-author').forEach(b => {
+    b.classList.toggle('on', b.textContent === name);
+  });
+}
+
+function addComment(destId) {
+  const ta = document.getElementById('comment-input-' + destId);
+  const text = ta.value.trim();
+  if (!text) return;
+  comments[destId].push({ id: String(Date.now()), author: commentAuthor, text, date: new Date().toISOString() });
+  saveComments();
+  ta.value = '';
+  refreshDetailViews(destId);
+}
+
+function deleteComment(destId, id) {
+  comments[destId] = comments[destId].filter(c => c.id !== id);
+  saveComments();
+  refreshDetailViews(destId);
+}
+
+function addIdea() {
+  const ta = document.getElementById('ideas-input');
+  const text = ta.value.trim();
+  if (!text) return;
+  ideas.push({ id: String(Date.now()), author: commentAuthor, text, date: new Date().toISOString() });
+  saveIdeas();
+  ta.value = '';
+  renderIdeas();
+}
+
+function deleteIdea(id) {
+  ideas = ideas.filter(i => i.id !== id);
+  saveIdeas();
+  renderIdeas();
+}
+
+function renderIdeasForm() {
+  document.getElementById('ideas-form').innerHTML = `
+    <div class="comment-form-row">
+      <button type="button" class="comment-author ${commentAuthor === 'Bernhard' ? 'on' : ''}" onclick="setAuthor('Bernhard');renderIdeasForm()">Bernhard</button>
+      <button type="button" class="comment-author ${commentAuthor === 'Ilayda' ? 'on' : ''}" onclick="setAuthor('Ilayda');renderIdeasForm()">Ilayda</button>
+    </div>
+    <textarea class="comment-input" id="ideas-input" placeholder="Aktivitäten, Wünsche, offene Fragen…"></textarea>
+    <button type="button" class="btn btn-primary" onclick="addIdea()">Idee speichern</button>`;
+}
+
+function renderIdeas() {
+  renderIdeasForm();
+  const el = document.getElementById('ideas-list');
+  if (!ideas.length) {
+    el.innerHTML = '<div class="comment-empty">Noch keine Ideen — legt los!</div>';
+    return;
+  }
+  el.innerHTML = ideas.slice().reverse().map(i => `
+    <div class="comment-item ${i.author === 'Ilayda' ? 'author-i' : ''}">
+      <div class="comment-meta"><strong>${i.author}</strong><time>${fmtDate(i.date)}</time></div>
+      <div class="comment-text">${escapeHtml(i.text)}</div>
+      <button type="button" class="btn btn-ghost" style="margin-top:8px" onclick="deleteIdea('${i.id}')">Löschen</button>
+    </div>`).join('');
+}
+
+function renderDetailHTML(d, context) {
+  const fi = flightIdx[d.id];
+  const heroImg = d.hero;
+
+  let galleryHTML = `<div class="gallery">${d.gallery.map((src, i) =>
+    `<img src="${src}" alt="${d.name}" class="${i === 0 ? 'active' : ''}" loading="lazy"
+      onclick="setHero('${context}','${d.id}','${src}',this)">`
+  ).join('')}</div>`;
+
+  let flightsHTML = '';
+  let costHTML = '';
+
+  if (d.drive) {
+    flightsHTML = `
+      <div class="flight on">
+        <div class="flight-top">
+          <div><div class="flight-route">🚗 Auto ab Klagenfurt</div><div class="flight-dates">ca. 2,5 Stunden</div></div>
+          <div class="flight-price">~${d.drive.cost} € <small>gesamt</small></div>
+        </div>
+        <div class="flight-note">${d.drive.note}</div>
+      </div>`;
+    costHTML = `
+      <div class="cost-line"><span>Anreise (Auto)</span><span>~${d.drive.cost} €</span></div>
+      <div class="cost-line"><span>Hotel (2 Pers.) · ${d.hotel.note}</span><span>${d.hotel.total} €</span></div>
+      <div class="cost-line"><span>Gesamtkosten (2 Personen)</span><span>~${getTotal(d)} €</span></div>`;
+  } else {
+    flightsHTML = d.flights.map((f, i) => `
+      <div class="flight ${i === fi ? 'on' : ''}" onclick="pickFlight('${d.id}',${i},'${context}')">
+        <div class="flight-top">
+          <div>
+            <div class="flight-route">✈ ${f.hub} → ${d.name.split('–')[0].trim()}</div>
+            <div class="flight-dates">${f.dates}</div>
+          </div>
+          <div class="flight-price">${f.pP.toFixed(2)} € <small>pP</small></div>
+        </div>
+        <div class="flight-note">🚉 ${f.note}</div>
+      </div>`).join('');
+    const f = d.flights[fi];
+    costHTML = `
+      <div class="cost-line"><span>Flüge (${f.hub}) · 2 Pers.</span><span>${(f.pP * 2).toFixed(0)} €</span></div>
+      <div class="cost-line"><span>Anreise zum Flughafen · 2 Pers.</span><span>~${f.travel * 2} €</span></div>
+      <div class="cost-line"><span>Hotel · ${d.hotel.note}</span><span>${d.hotel.total} €</span></div>
+      <div class="cost-line"><span>Gesamtkosten (2 Personen)</span><span>~${getTotal(d)} €</span></div>`;
+  }
+
+  const ratingsHTML = Object.entries(d.ratings).map(([k, v]) => `
+    <div class="rating">
+      <span class="rating-name">${RATING_LABELS[k]}</span>
+      <div class="rating-bar"><div class="rating-fill" style="width:${v * 20}%"></div></div>
+      <span class="rating-num">${v === 0 ? '—' : v + '/5'}</span>
+    </div>`).join('');
+
+  return `
+    <div class="detail-box" id="detail-${context}-${d.id}">
+      <div class="detail-hero">
+        <img id="hero-${context}-${d.id}" src="${heroImg}" alt="${d.name}" loading="lazy">
+        <div class="detail-hero-overlay">
+          <div class="detail-country" style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.65);margin-bottom:6px">${d.flag} ${d.country}</div>
+          <h3>${d.name}</h3>
+          <p>${d.tagline}</p>
+        </div>
+      </div>
+      ${galleryHTML}
+      <div class="detail-content">
+        <p class="detail-atmo">${d.atmo}</p>
+        <div class="detail-cols">
+          <div>
+            <div class="block">
+              <div class="block-label">Bewertung</div>
+              ${ratingsHTML}
+            </div>
+            <div class="block">
+              <div class="block-label">Flüge & Anreise</div>
+              ${flightsHTML}
+              <div class="cost-summary">${costHTML}</div>
+            </div>
+          </div>
+          <div>
+            <div class="block">
+              <div class="block-label">Pros & Cons</div>
+              <div class="procon">
+                <div class="pro-box"><h4>Dafür spricht</h4><ul>${d.pros.map(p => `<li>${p}</li>`).join('')}</ul></div>
+                <div class="con-box"><h4>Dagegen spricht</h4><ul>${d.cons.map(c => `<li>${c}</li>`).join('')}</ul></div>
+              </div>
+            </div>
+            <div class="block">
+              <div class="block-label">Wo übernachten?</div>
+              ${d.districts.map(x => `<div class="district"><strong>📍 ${x.n}</strong><span>${x.d}</span></div>`).join('')}
+            </div>
+          </div>
+        </div>
+        <div class="block">
+          <div class="block-label">Lage</div>
+          <iframe class="map-frame" title="Karte ${d.name}" loading="lazy"
+            src="https://maps.google.com/maps?q=${d.map}&output=embed&z=13" allowfullscreen></iframe>
+        </div>
+        <div class="block">
+          <div class="block-label">Eure Notizen zu ${d.name}</div>
+          ${renderCommentForm(d.id)}
+          <div class="comment-list" id="comments-${context}-${d.id}">${renderCommentList(d.id)}</div>
+        </div>
+      </div>
+    </div>`;
+}
+
+function setHero(context, destId, src, el) {
+  const img = document.getElementById('hero-' + context + '-' + destId);
+  if (img) img.src = src;
+  el.closest('.gallery').querySelectorAll('img').forEach(i => i.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function pickFlight(destId, idx, context) {
+  flightIdx[destId] = idx;
+  refreshDetailViews(destId);
+}
+
+function refreshDetailViews(destId) {
+  const d = DESTS.find(x => x.id === destId);
+  const ov = document.getElementById('overview-detail');
+  if (selectedOverview === destId && ov) ov.innerHTML = renderDetailHTML(d, 'ov');
+  if (selectedDetail === destId) document.getElementById('detail-main').innerHTML = renderDetailHTML(d, 'dt');
+  renderOverviewGrid();
+  renderVoting();
+  renderCompare();
+}
+
+function renderOverviewGrid() {
+  document.getElementById('overview-grid').innerHTML = DESTS.map(d => {
+    const vb = votes.b.has(d.id), vi = votes.i.has(d.id);
+    return `
+      <article class="dest-card ${d.id === selectedOverview ? 'selected' : ''}" onclick="selectOverview('${d.id}')">
+        <div class="card-img-wrap">
+          <img src="${d.hero}" alt="${d.name}" loading="lazy">
+          <div class="card-img-overlay"></div>
+          <span class="card-flag">${d.flag} ${d.country}</span>
+          ${(vb || vi) ? `<div class="vote-badges">${vb ? '<span class="vote-badge vb-b" title="Bernhard">B</span>' : ''}${vi ? '<span class="vote-badge vb-i" title="Ilayda">I</span>' : ''}</div>` : ''}
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">${d.name}</h3>
+          <p class="card-sub">${d.tagline}</p>
+          <div class="chips">${d.chips.map(c => `<span class="chip ${c.c}">${c.t}</span>`).join('')}</div>
+          <div class="card-footer">
+            <div><div class="price-label">Ab gesamt</div><div class="price-val">${getMinTotal(d)} €</div></div>
+            <div class="price-note">2 Personen</div>
+          </div>
+        </div>
+      </article>`;
+  }).join('');
+}
+
+function selectOverview(id) {
+  selectedOverview = id;
+  renderOverviewGrid();
+  document.getElementById('overview-detail').innerHTML = renderDetailHTML(DESTS.find(x => x.id === id), 'ov');
+  document.getElementById('overview-detail').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function renderDetailPills() {
+  document.getElementById('detail-pills').innerHTML = DESTS.map(d =>
+    `<button class="pill ${d.id === selectedDetail ? 'on' : ''}" onclick="selectDetail('${d.id}')">${d.flag} ${d.name}</button>`
+  ).join('');
+  selectDetail(selectedDetail);
+}
+
+function selectDetail(id) {
+  selectedDetail = id;
+  document.querySelectorAll('#detail-pills .pill').forEach((p, i) => {
+    p.classList.toggle('on', DESTS[i].id === id);
+  });
+  document.getElementById('detail-main').innerHTML = renderDetailHTML(DESTS.find(x => x.id === id), 'dt');
+}
+
+function initCompare() {
+  const a = document.getElementById('cmp-a');
+  const b = document.getElementById('cmp-b');
+  a.innerHTML = b.innerHTML = '<option value="">— Ziel wählen —</option>' +
+    DESTS.map(d => `<option value="${d.id}">${d.flag} ${d.name}</option>`).join('');
+  a.value = 'valencia';
+  b.value = 'chania';
+  a.onchange = b.onchange = renderCompare;
+  renderCompare();
+}
+
+function cmpClass(va, vb, higherBetter) {
+  if (va === vb) return '';
+  if (higherBetter) return va > vb ? 'better' : 'worse';
+  return va < vb ? 'better' : 'worse';
+}
+
+function renderCompare() {
+  const aId = document.getElementById('cmp-a').value;
+  const bId = document.getElementById('cmp-b').value;
+  const out = document.getElementById('compare-out');
+  if (!aId || !bId || aId === bId) {
+    out.innerHTML = '<div class="placeholder"><span class="placeholder-icon">⚖️</span>Wähle zwei verschiedene Ziele.</div>';
+    return;
+  }
+  const da = DESTS.find(d => d.id === aId);
+  const db = DESTS.find(d => d.id === bId);
+  const ta = getMinTotal(da), tb = getMinTotal(db);
+  const minFA = da.flights?.length ? Math.min(...da.flights.map(f => f.pP)) : 0;
+  const minFB = db.flights?.length ? Math.min(...db.flights.map(f => f.pP)) : 0;
+
+  out.innerHTML = `<div class="compare-grid">${[{ d: da, tot: ta, minF: minFA, isA: true }, { d: db, tot: tb, minF: minFB, isA: false }].map(({ d, tot, minF, isA }) => {
+    const other = isA ? db : da;
+    const otherTot = isA ? tb : ta;
+    const otherMinF = isA ? minFB : minFA;
+    return `
+      <div class="compare-card">
+        <div class="compare-head"><h3>${d.flag} ${d.name}</h3><span style="font-size:12px;color:var(--ink-muted)">${d.country}</span></div>
+        <div class="compare-body">
+          ${Object.entries(d.ratings).map(([k, v]) => `
+            <div class="cmp-bar-wrap">
+              <div class="cmp-bar-label">${RATING_LABELS[k]}</div>
+              <div class="cmp-bar"><div style="width:${v * 20}%"></div></div>
+            </div>`).join('')}
+          <div class="cmp-row"><span>Günstigster Flug</span>
+            <span class="${d.drive ? '' : cmpClass(minFA, minFB, false)}">${d.drive ? 'Kein Flug' : minF.toFixed(0) + ' € pP'}</span></div>
+          <div class="cmp-row"><span>Hotel (2 Pers.)</span>
+            <span class="${cmpClass(d.hotel.total, other.hotel.total, false)}">~${d.hotel.total} €</span></div>
+          <div class="cmp-row"><span>Gesamtkosten</span>
+            <span class="${cmpClass(tot, otherTot, false)}">~${tot} €</span></div>
+        </div>
+      </div>`;
+  }).join('')}</div>
+  <p style="text-align:center;font-size:12px;color:var(--ink-muted);margin-top:1rem">
+    <span class="better">Grün</span> = günstiger / besser · <span class="worse">Rot</span> = teurer / schwächer
+  </p>`;
+}
+
+function renderVoting() {
+  ['b', 'i'].forEach(p => {
+    document.getElementById('votes-' + p).innerHTML = DESTS.map(d => `
+      <button type="button" class="vote-opt ${votes[p].has(d.id) ? 'on-' + p : ''}" onclick="toggleVote('${p}','${d.id}')">
+        <span>${d.flag} ${d.name}</span>
+        <span class="vote-tag">ab ${getMinTotal(d)} €</span>
+      </button>`).join('');
+  });
+  renderVoteResults();
+}
+
+function toggleVote(p, id) {
+  votes[p].has(id) ? votes[p].delete(id) : votes[p].add(id);
+  saveVotes();
+  renderOverviewGrid();
+  renderVoting();
+}
+
+function renderVoteResults() {
+  const el = document.getElementById('vote-results');
+  if (!votes.b.size && !votes.i.size) {
+    el.innerHTML = '<div class="comment-empty">Noch keine Votes — wählt eure Favoriten!</div>';
+    return;
+  }
+  const matches = DESTS.filter(d => votes.b.has(d.id) && votes.i.has(d.id));
+  let html = '';
+  if (matches.length) {
+    html += `<div class="match-row"><p>🎉 Ihr seid euch einig bei:</p><div class="match-tags">${matches.map(d => `<span class="match-tag">${d.flag} ${d.name}</span>`).join('')}</div></div>`;
+  }
+  html += DESTS.filter(d => votes.b.has(d.id) || votes.i.has(d.id)).map(d => `
+    <div class="result-line">
+      <div class="result-name">${d.flag} ${d.name.split('–')[0].trim()}</div>
+      <div class="result-bars">
+        ${votes.b.has(d.id) ? '<div class="result-bar rb-b">Bernhard</div>' : ''}
+        ${votes.i.has(d.id) ? '<div class="result-bar rb-i">Ilayda</div>' : ''}
+      </div>
+    </div>`).join('');
+  el.innerHTML = html;
+}
+
+function goToPanel(id) {
+  document.getElementById('main-nav').scrollIntoView({ behavior: 'smooth' });
+  setTimeout(() => showTab(id), 400);
+}
+
+function showTab(id) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('panel-' + id).classList.add('active');
+  document.querySelector(`.nav-tab[data-tab="${id}"]`)?.classList.add('active');
+  document.getElementById('main-nav').scrollIntoView({ behavior: 'smooth' });
+}
+
+document.querySelectorAll('.nav-tab').forEach(btn => {
+  btn.addEventListener('click', () => showTab(btn.dataset.tab));
+});
+
+loadState();
+renderOverviewGrid();
+selectOverview(selectedOverview);
+renderDetailPills();
+initCompare();
+renderVoting();
+renderIdeas();
+</script>
+</body>
+</html>
